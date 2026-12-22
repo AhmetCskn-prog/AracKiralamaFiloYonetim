@@ -232,8 +232,10 @@
             // 
             // AracEkleForm
             // 
+            AcceptButton = btnKaydet;
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnIptal;
             BackColor = Color.White;
             ClientSize = new Size(400, 390);
             Controls.Add(lblTur);

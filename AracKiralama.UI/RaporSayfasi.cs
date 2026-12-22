@@ -42,7 +42,7 @@ namespace AracKiralama.UI
             if (dosyaKaydet.ShowDialog(FindForm()) != DialogResult.OK) return;
             try
             {
-                File.WriteAllText(dosyaKaydet.FileName, txtRapor.Text);
+                sistem.Raporlar.DosyayaKaydet(dosyaKaydet.FileName, txtRapor.Text);
                 Mesaj.Bilgi("Rapor kaydedildi.");
             }
             catch (Exception hata)

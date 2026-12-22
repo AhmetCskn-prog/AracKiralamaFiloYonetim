@@ -162,8 +162,10 @@
             // 
             // TeslimForm
             // 
+            AcceptButton = btnTeslimAl;
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnIptal;
             BackColor = Color.White;
             ClientSize = new Size(440, 290);
             Controls.Add(lblArac);

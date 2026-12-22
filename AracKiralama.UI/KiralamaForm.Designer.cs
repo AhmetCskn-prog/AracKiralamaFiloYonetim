@@ -404,8 +404,10 @@
             // 
             // KiralamaForm
             // 
+            AcceptButton = btnKirala;
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
+            CancelButton = btnIptal;
             BackColor = Color.White;
             ClientSize = new Size(800, 410);
             Controls.Add(lblMusteri);
