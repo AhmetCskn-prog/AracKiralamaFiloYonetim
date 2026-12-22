@@ -16,6 +16,7 @@ namespace AracKiralama.UI
 
             lblArac.Text = kiralama.AracBilgisi;
             lblCikisKm.Text = "Çıkış kilometresi: " + kiralama.Arac.Kilometre.ToString("N0");
+            lblKasko.Text = kiralama.KaskoAdi + ": " + kiralama.Kasko.HasarKurali;
             nudDonusKm.Value = kiralama.Arac.Kilometre;
         }
 
@@ -23,10 +24,12 @@ namespace AracKiralama.UI
         {
             try
             {
-                kiralamalar.AracTeslimAl(kiralama, (int)nudDonusKm.Value, (int)nudGecikme.Value);
-                Mesaj.Bilgi("Araç teslim alındı.\nKm aşım: " + kiralama.Fiyat.KmAsimBedeli.ToString("C2")
+                kiralamalar.AracTeslimAl(kiralama, (int)nudDonusKm.Value, (int)nudGecikme.Value, nudHasar.Value);
+                Mesaj.Bilgi("Araç teslim alındı."
+                    + "\nKm aşım: " + kiralama.Fiyat.KmAsimBedeli.ToString("C2")
                     + "\nGecikme: " + kiralama.Fiyat.GecikmeBedeli.ToString("C2")
-                    + "\nÖdenecek tutar: " + kiralama.OdenecekTutar.ToString("C2"));
+                    + "\nMüşterinin hasar payı: " + kiralama.Fiyat.HasarBedeli.ToString("C2")
+                    + "\n\nÖdenecek tutar: " + kiralama.OdenecekTutar.ToString("C2"));
                 Close();
             }
             catch (Exception hata)

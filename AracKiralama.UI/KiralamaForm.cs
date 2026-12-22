@@ -16,6 +16,9 @@ namespace AracKiralama.UI
             cmbArac.DataSource = sistem.Filo.MusaitAraclar();
             cmbPaket.DataSource = sistem.Kiralamalar.Paketler;
             cmbKasko.DataSource = sistem.Kiralamalar.Kaskolar;
+
+            // Müşteri veya müsait araç yoksa kiralama başlatılamaz.
+            btnKirala.Enabled = cmbMusteri.Items.Count > 0 && cmbArac.Items.Count > 0;
             TeklifGoster();
         }
 
@@ -27,18 +30,21 @@ namespace AracKiralama.UI
         // Hesaplama Core katmanında yapılır, form sadece sonucu yazar.
         private void TeklifGoster()
         {
+            Musteri musteri = (Musteri)cmbMusteri.SelectedItem;
             Arac arac = (Arac)cmbArac.SelectedItem;
             KiralamaPaketi paket = (KiralamaPaketi)cmbPaket.SelectedItem;
             KaskoPaketi kasko = (KaskoPaketi)cmbKasko.SelectedItem;
-            if (arac == null || paket == null || kasko == null) return;
+            if (musteri == null || arac == null || paket == null || kasko == null) return;
 
+            lblMusteriBilgi.Text = musteri.IndirimAciklamasi;
             lblKampanya.Text = sistem.Kiralamalar.KampanyaBilgisi(arac);
             lblPaketAciklama.Text = paket.Aciklama;
-            lblKaskoAciklama.Text = kasko.Aciklama;
+            lblKaskoAciklama.Text = kasko.Aciklama + "\n" + kasko.HasarKurali;
 
-            FiyatDetayi fiyat = sistem.Kiralamalar.FiyatTeklifiAl(arac, paket, kasko, (int)nudGun.Value, (int)nudKm.Value);
+            FiyatDetayi fiyat = sistem.Kiralamalar.FiyatTeklifiAl(musteri, arac, paket, kasko, (int)nudGun.Value, (int)nudKm.Value);
             lblKira.Text = fiyat.KiraBedeli.ToString("C2");
-            lblIndirim.Text = "- " + fiyat.KampanyaIndirimi.ToString("C2");
+            lblKampanyaTutar.Text = "- " + fiyat.KampanyaIndirimi.ToString("C2");
+            lblMusteriIndirimi.Text = "- " + fiyat.MusteriIndirimi.ToString("C2");
             lblKmAsim.Text = fiyat.KmAsimBedeli.ToString("C2");
             lblKasko.Text = fiyat.KaskoBedeli.ToString("C2");
             lblKdv.Text = fiyat.Kdv.ToString("C2");

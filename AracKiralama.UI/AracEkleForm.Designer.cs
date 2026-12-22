@@ -87,7 +87,7 @@
             // 
             txtPlaka.Location = new Point(180, 58);
             txtPlaka.Name = "txtPlaka";
-            txtPlaka.Size = new Size(175, 25);
+            txtPlaka.Size = new Size(195, 25);
             txtPlaka.TabIndex = 3;
             txtPlaka.MaxLength = 12;
             txtPlaka.PlaceholderText = "34 ABC 123";
@@ -104,7 +104,7 @@
             // 
             txtMarka.Location = new Point(180, 96);
             txtMarka.Name = "txtMarka";
-            txtMarka.Size = new Size(175, 25);
+            txtMarka.Size = new Size(195, 25);
             txtMarka.TabIndex = 5;
             txtMarka.MaxLength = 30;
             // 
@@ -120,7 +120,7 @@
             // 
             txtModel.Location = new Point(180, 134);
             txtModel.Name = "txtModel";
-            txtModel.Size = new Size(175, 25);
+            txtModel.Size = new Size(195, 25);
             txtModel.TabIndex = 7;
             txtModel.MaxLength = 30;
             // 
@@ -136,10 +136,10 @@
             // 
             nudYil.Location = new Point(180, 172);
             nudYil.Name = "nudYil";
-            nudYil.Size = new Size(175, 25);
+            nudYil.Size = new Size(195, 25);
             nudYil.TabIndex = 9;
-            nudYil.Minimum = new decimal(1900);
             nudYil.Maximum = new decimal(2100);
+            nudYil.Minimum = new decimal(1900);
             nudYil.Value = new decimal(2022);
             // 
             // lblUcret
@@ -154,10 +154,10 @@
             // 
             nudUcret.Location = new Point(180, 210);
             nudUcret.Name = "nudUcret";
-            nudUcret.Size = new Size(175, 25);
+            nudUcret.Size = new Size(195, 25);
             nudUcret.TabIndex = 11;
-            nudUcret.Minimum = new decimal(0);
             nudUcret.Maximum = new decimal(100000);
+            nudUcret.Minimum = new decimal(0);
             nudUcret.Value = new decimal(1500);
             nudUcret.DecimalPlaces = 2;
             nudUcret.ThousandsSeparator = true;
@@ -174,10 +174,10 @@
             // 
             nudKm.Location = new Point(180, 248);
             nudKm.Name = "nudKm";
-            nudKm.Size = new Size(175, 25);
+            nudKm.Size = new Size(195, 25);
             nudKm.TabIndex = 13;
-            nudKm.Minimum = new decimal(0);
             nudKm.Maximum = new decimal(2000000);
+            nudKm.Minimum = new decimal(0);
             nudKm.Value = new decimal(0);
             nudKm.ThousandsSeparator = true;
             // 
@@ -193,10 +193,10 @@
             // 
             nudOzel.Location = new Point(180, 286);
             nudOzel.Name = "nudOzel";
-            nudOzel.Size = new Size(175, 25);
+            nudOzel.Size = new Size(195, 25);
             nudOzel.TabIndex = 15;
-            nudOzel.Minimum = new decimal(0);
             nudOzel.Maximum = new decimal(10000);
+            nudOzel.Minimum = new decimal(0);
             nudOzel.Value = new decimal(0);
             nudOzel.ThousandsSeparator = true;
             // 
@@ -206,10 +206,12 @@
             btnKaydet.Name = "btnKaydet";
             btnKaydet.Size = new Size(95, 36);
             btnKaydet.TabIndex = 16;
-            btnKaydet.Text = "Kaydet";
-            btnKaydet.BackColor = Color.FromArgb(46, 125, 80);
-            btnKaydet.ForeColor = Color.White;
+            btnKaydet.BackColor = Color.FromArgb(22, 163, 74);
+            btnKaydet.Cursor = Cursors.Hand;
+            btnKaydet.FlatAppearance.BorderSize = 0;
             btnKaydet.FlatStyle = FlatStyle.Flat;
+            btnKaydet.ForeColor = Color.White;
+            btnKaydet.Text = "Kaydet";
             btnKaydet.UseVisualStyleBackColor = false;
             btnKaydet.Click += btnKaydet_Click;
             // 
@@ -219,10 +221,12 @@
             btnIptal.Name = "btnIptal";
             btnIptal.Size = new Size(94, 36);
             btnIptal.TabIndex = 17;
-            btnIptal.Text = "İptal";
-            btnIptal.BackColor = Color.FromArgb(178, 58, 58);
-            btnIptal.ForeColor = Color.White;
+            btnIptal.BackColor = Color.FromArgb(51, 65, 85);
+            btnIptal.Cursor = Cursors.Hand;
+            btnIptal.FlatAppearance.BorderSize = 0;
             btnIptal.FlatStyle = FlatStyle.Flat;
+            btnIptal.ForeColor = Color.White;
+            btnIptal.Text = "İptal";
             btnIptal.UseVisualStyleBackColor = false;
             btnIptal.Click += btnIptal_Click;
             // 
