@@ -20,7 +20,8 @@ namespace AracKiralama.Core.Modeller
         private FiyatDetayi fiyat;
         private KiralamaDurumu durum;
 
-        public Kiralama(int kiralamaNo, Musteri musteri, Arac arac, KiralamaPaketi paket, KaskoPaketi kasko, int gunSayisi, FiyatDetayi fiyat)
+        // internal: kiralama sadece KiralamaYoneticisi.KiralamaBaslat() ile açılabilir.
+        internal Kiralama(int kiralamaNo, Musteri musteri, Arac arac, KiralamaPaketi paket, KaskoPaketi kasko, int gunSayisi, FiyatDetayi fiyat)
         {
             this.kiralamaNo = kiralamaNo;
             this.musteri = musteri ?? throw new ArgumentException("Müşteri seçilmelidir.");
@@ -100,16 +101,34 @@ namespace AracKiralama.Core.Modeller
             {
                 if (durum == KiralamaDurumu.Aktif) return "Devam ediyor";
                 if (durum == KiralamaDurumu.TeslimAlindi) return "Ödeme bekliyor";
+                if (durum == KiralamaDurumu.Iptal) return "İptal edildi";
                 return "Ödendi";
             }
         }
 
-        // IOdenebilir
-        public decimal OdenecekTutar { get { return fiyat.GenelToplam; } }
+        // Devam eden veya ödemesi bekleyen kiralama "açık" sayılır.
+        public bool AcikMi
+        {
+            get { return durum == KiralamaDurumu.Aktif || durum == KiralamaDurumu.TeslimAlindi; }
+        }
+
+        // IOdenebilir (iptal edilen kiralamada ödenecek tutar yoktur)
+        public decimal OdenecekTutar
+        {
+            get
+            {
+                if (durum == KiralamaDurumu.Iptal)
+                    return 0;
+                return fiyat.GenelToplam;
+            }
+        }
+
         public bool OdendiMi { get { return durum == KiralamaDurumu.Odendi; } }
 
         public void OdemeYap()
         {
+            if (durum == KiralamaDurumu.Iptal)
+                throw new InvalidOperationException("İptal edilen kiralamanın ödemesi alınamaz.");
             if (durum == KiralamaDurumu.Aktif)
                 throw new InvalidOperationException("Araç teslim alınmadan ödeme yapılamaz.");
             if (OdendiMi)
@@ -118,10 +137,10 @@ namespace AracKiralama.Core.Modeller
         }
 
         // Araç geri geldiğinde gerçek km, gecikme ve hasara göre son fiyat kaydedilir.
-        public void TeslimEt(int gidilenKm, int gecikmeGunu, decimal hasarTutari, FiyatDetayi sonFiyat)
+        internal void TeslimEt(int gidilenKm, int gecikmeGunu, decimal hasarTutari, FiyatDetayi sonFiyat)
         {
             if (durum != KiralamaDurumu.Aktif)
-                throw new InvalidOperationException("Bu araç zaten teslim alınmış.");
+                throw new InvalidOperationException("Bu kiralama devam etmiyor, araç teslim alınamaz.");
             if (sonFiyat == null)
                 throw new ArgumentException("Fiyat bilgisi eksik.");
 
@@ -131,6 +150,15 @@ namespace AracKiralama.Core.Modeller
             arac.TeslimAl(gidilenKm);
             fiyat = sonFiyat;
             durum = KiralamaDurumu.TeslimAlindi;
+        }
+
+        // Yanlış açılan kiralama, araç teslim alınmadan iptal edilebilir.
+        internal void IptalEt()
+        {
+            if (durum != KiralamaDurumu.Aktif)
+                throw new InvalidOperationException("Sadece devam eden kiralamalar iptal edilebilir.");
+            arac.KiralamaIptalEdildi();
+            durum = KiralamaDurumu.Iptal;
         }
 
         public string RaporSatiriOlustur()

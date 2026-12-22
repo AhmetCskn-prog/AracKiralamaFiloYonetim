@@ -43,7 +43,7 @@ namespace AracKiralama.Core.Yonetim
         {
             if (!sadeceAciklar)
                 return TumKiralamalar();
-            return kiralamalar.Where(k => !k.OdendiMi).ToList();
+            return kiralamalar.Where(k => k.AcikMi).ToList();
         }
 
         // Kiralama başlamadan önce tahmini tutarı gösterir (gecikme ve hasar yok sayılır).
@@ -76,7 +76,7 @@ namespace AracKiralama.Core.Yonetim
             if (kiralama == null)
                 throw new ArgumentException("Kiralama seçilmelidir.");
             if (kiralama.Durum != KiralamaDurumu.Aktif)
-                throw new InvalidOperationException("Bu araç zaten teslim alınmış.");
+                throw new InvalidOperationException("Bu kiralama devam etmiyor, araç teslim alınamaz.");
 
             int gidilenKm = donusKm - kiralama.Arac.Kilometre;
             if (gidilenKm < 0)
@@ -88,6 +88,18 @@ namespace AracKiralama.Core.Yonetim
 
             // Sadakat indirimi için tamamlanan kiralama sayısı artırılıyor.
             kiralama.Musteri.KiralamaTamamlandi();
+        }
+
+        public void KiralamaIptalEt(Kiralama kiralama)
+        {
+            if (kiralama == null)
+                throw new ArgumentException("Kiralama seçilmelidir.");
+            kiralama.IptalEt();
+        }
+
+        public bool AcikKiralamasiVarMi(Musteri musteri)
+        {
+            return kiralamalar.Any(k => k.Musteri == musteri && k.AcikMi);
         }
 
         public decimal ToplamGelir()

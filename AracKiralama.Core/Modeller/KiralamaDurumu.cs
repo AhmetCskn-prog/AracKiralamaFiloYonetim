@@ -4,6 +4,7 @@ namespace AracKiralama.Core.Modeller
     {
         Aktif,
         TeslimAlindi,
-        Odendi
+        Odendi,
+        Iptal
     }
 }

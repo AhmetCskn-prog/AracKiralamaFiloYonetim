@@ -147,14 +147,16 @@ namespace AracKiralama.Core.Modeller
             return gecikmeGunu * GunlukUcret * 1.5m;
         }
 
-        public void KirayaVer()
+        // internal: araç sadece Core içindeki KiralamaYoneticisi üzerinden kiraya verilip
+        // teslim alınabilir. Böylece formlar kiralama açmadan bir aracı "kirada" yapamaz.
+        internal void KirayaVer()
         {
             if (durum != AracDurumu.Musait)
                 throw new InvalidOperationException(plaka + " plakalı araç şu anda müsait değil.");
             durum = AracDurumu.Kirada;
         }
 
-        public void TeslimAl(int gidilenKm)
+        internal void TeslimAl(int gidilenKm)
         {
             if (durum != AracDurumu.Kirada)
                 throw new InvalidOperationException(plaka + " plakalı araç kirada değil.");
@@ -162,6 +164,14 @@ namespace AracKiralama.Core.Modeller
                 throw new ArgumentException("Gidilen kilometre negatif olamaz.");
 
             Kilometre = kilometre + gidilenKm;
+            durum = AracDurumu.Musait;
+        }
+
+        // Kiralama iptal edilince araç, kilometresi değişmeden tekrar müsait olur.
+        internal void KiralamaIptalEdildi()
+        {
+            if (durum != AracDurumu.Kirada)
+                throw new InvalidOperationException(plaka + " plakalı araç kirada değil.");
             durum = AracDurumu.Musait;
         }
 
