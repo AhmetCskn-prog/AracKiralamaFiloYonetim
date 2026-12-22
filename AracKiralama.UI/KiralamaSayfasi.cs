@@ -52,7 +52,7 @@ namespace AracKiralama.UI
             lblGecikme.Text = fiyat.GecikmeBedeli.ToString("C2");
             lblHasar.Text = fiyat.HasarBedeli.ToString("C2");
             lblKdv.Text = fiyat.Kdv.ToString("C2");
-            lblToplam.Text = fiyat.GenelToplam.ToString("C2");
+            lblToplam.Text = kiralama.OdenecekTutar.ToString("C2");
             lblDetayDurum.Text = "Durum: " + kiralama.DurumMetni;
         }
 
@@ -64,7 +64,7 @@ namespace AracKiralama.UI
             return false;
         }
 
-        private void dgvKiralamalar_SelectionChanged(object sender, EventArgs e)
+        private void dgvKiralamalar_CurrentCellChanged(object sender, EventArgs e)
         {
             DetayGoster();
         }
@@ -97,6 +97,21 @@ namespace AracKiralama.UI
                 form.ShowDialog(FindForm());
             }
             Yenile();
+        }
+
+        private void btnIptalEt_Click(object sender, EventArgs e)
+        {
+            if (!KiralamaSecildiMi()) return;
+            if (!Mesaj.Onay(SeciliKiralama.KiralamaNo + " numaralı kiralama iptal edilsin mi?")) return;
+            try
+            {
+                sistem.Kiralamalar.KiralamaIptalEt(SeciliKiralama);
+                Yenile();
+            }
+            catch (Exception hata)
+            {
+                Mesaj.Hata(hata.Message);
+            }
         }
 
         private void btnOdemeAl_Click(object sender, EventArgs e)

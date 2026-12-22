@@ -20,7 +20,8 @@ namespace AracKiralama.UI
         {
             { KiralamaDurumu.Aktif, Color.FromArgb(255, 237, 213) },
             { KiralamaDurumu.TeslimAlindi, Color.FromArgb(254, 249, 195) },
-            { KiralamaDurumu.Odendi, Color.FromArgb(220, 252, 231) }
+            { KiralamaDurumu.Odendi, Color.FromArgb(220, 252, 231) },
+            { KiralamaDurumu.Iptal, Color.FromArgb(241, 245, 249) }
         };
     }
 }

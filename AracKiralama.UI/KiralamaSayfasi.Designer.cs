@@ -32,6 +32,7 @@
             btnYeniKiralama = new Button();
             btnTeslimAl = new Button();
             btnOdemeAl = new Button();
+            btnIptalEt = new Button();
             chkAcik = new CheckBox();
             dgvKiralamalar = new DataGridView();
             grpDetay = new GroupBox();
@@ -131,11 +132,26 @@
             btnOdemeAl.UseVisualStyleBackColor = false;
             btnOdemeAl.Click += btnOdemeAl_Click;
             // 
+            // btnIptalEt
+            // 
+            btnIptalEt.Location = new Point(458, 82);
+            btnIptalEt.Name = "btnIptalEt";
+            btnIptalEt.Size = new Size(110, 36);
+            btnIptalEt.TabIndex = 5;
+            btnIptalEt.BackColor = Color.FromArgb(220, 38, 38);
+            btnIptalEt.Cursor = Cursors.Hand;
+            btnIptalEt.FlatAppearance.BorderSize = 0;
+            btnIptalEt.FlatStyle = FlatStyle.Flat;
+            btnIptalEt.ForeColor = Color.White;
+            btnIptalEt.Text = "İptal Et";
+            btnIptalEt.UseVisualStyleBackColor = false;
+            btnIptalEt.Click += btnIptalEt_Click;
+            // 
             // chkAcik
             // 
-            chkAcik.Location = new Point(470, 90);
+            chkAcik.Location = new Point(588, 90);
             chkAcik.Name = "chkAcik";
-            chkAcik.TabIndex = 5;
+            chkAcik.TabIndex = 6;
             chkAcik.AutoSize = true;
             chkAcik.Text = "Sadece açık kiralamalar";
             chkAcik.CheckedChanged += chkAcik_CheckedChanged;
@@ -146,7 +162,7 @@
             dgvKiralamalar.Location = new Point(24, 132);
             dgvKiralamalar.Name = "dgvKiralamalar";
             dgvKiralamalar.Size = new Size(610, 564);
-            dgvKiralamalar.TabIndex = 6;
+            dgvKiralamalar.TabIndex = 7;
             dgvKiralamalar.AllowUserToAddRows = false;
             dgvKiralamalar.AllowUserToDeleteRows = false;
             dgvKiralamalar.AllowUserToResizeRows = false;
@@ -159,7 +175,7 @@
             dgvKiralamalar.RowHeadersVisible = false;
             dgvKiralamalar.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvKiralamalar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvKiralamalar.SelectionChanged += dgvKiralamalar_SelectionChanged;
+            dgvKiralamalar.CurrentCellChanged += dgvKiralamalar_CurrentCellChanged;
             dgvKiralamalar.CellFormatting += dgvKiralamalar_CellFormatting;
             // 
             // colNo
@@ -228,7 +244,7 @@
             grpDetay.Location = new Point(650, 126);
             grpDetay.Name = "grpDetay";
             grpDetay.Size = new Size(316, 390);
-            grpDetay.TabIndex = 7;
+            grpDetay.TabIndex = 8;
             grpDetay.Text = "Ücret Detayı";
             grpDetay.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             grpDetay.BackColor = Color.White;
@@ -238,7 +254,7 @@
             lblDetayBaslik.Location = new Point(14, 28);
             lblDetayBaslik.Name = "lblDetayBaslik";
             lblDetayBaslik.Size = new Size(288, 22);
-            lblDetayBaslik.TabIndex = 8;
+            lblDetayBaslik.TabIndex = 9;
             lblDetayBaslik.Text = "-";
             lblDetayBaslik.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblDetayBaslik.ForeColor = Color.FromArgb(13, 148, 136);
@@ -249,7 +265,7 @@
             lblDetayPaket.Location = new Point(14, 52);
             lblDetayPaket.Name = "lblDetayPaket";
             lblDetayPaket.Size = new Size(288, 20);
-            lblDetayPaket.TabIndex = 9;
+            lblDetayPaket.TabIndex = 10;
             lblDetayPaket.Text = "-";
             lblDetayPaket.ForeColor = Color.FromArgb(100, 116, 139);
             lblDetayPaket.Font = new Font("Segoe UI", 9F);
@@ -259,7 +275,7 @@
             // 
             lblKiraBaslik.Location = new Point(14, 86);
             lblKiraBaslik.Name = "lblKiraBaslik";
-            lblKiraBaslik.TabIndex = 10;
+            lblKiraBaslik.TabIndex = 11;
             lblKiraBaslik.Text = "Kira bedeli:";
             lblKiraBaslik.AutoSize = true;
             // 
@@ -268,7 +284,7 @@
             lblKira.Location = new Point(160, 86);
             lblKira.Name = "lblKira";
             lblKira.Size = new Size(142, 20);
-            lblKira.TabIndex = 11;
+            lblKira.TabIndex = 12;
             lblKira.Text = "-";
             lblKira.TextAlign = ContentAlignment.MiddleRight;
             // 
@@ -276,7 +292,7 @@
             // 
             lblKampanyaBaslik.Location = new Point(14, 113);
             lblKampanyaBaslik.Name = "lblKampanyaBaslik";
-            lblKampanyaBaslik.TabIndex = 12;
+            lblKampanyaBaslik.TabIndex = 13;
             lblKampanyaBaslik.Text = "Kampanya indirimi:";
             lblKampanyaBaslik.AutoSize = true;
             // 
@@ -285,7 +301,7 @@
             lblKampanya.Location = new Point(160, 113);
             lblKampanya.Name = "lblKampanya";
             lblKampanya.Size = new Size(142, 20);
-            lblKampanya.TabIndex = 13;
+            lblKampanya.TabIndex = 14;
             lblKampanya.Text = "-";
             lblKampanya.TextAlign = ContentAlignment.MiddleRight;
             // 
@@ -293,7 +309,7 @@
             // 
             lblMusteriIndirimiBaslik.Location = new Point(14, 140);
             lblMusteriIndirimiBaslik.Name = "lblMusteriIndirimiBaslik";
-            lblMusteriIndirimiBaslik.TabIndex = 14;
+            lblMusteriIndirimiBaslik.TabIndex = 15;
             lblMusteriIndirimiBaslik.Text = "Müşteri indirimi:";
             lblMusteriIndirimiBaslik.AutoSize = true;
             // 
@@ -302,7 +318,7 @@
             lblMusteriIndirimi.Location = new Point(160, 140);
             lblMusteriIndirimi.Name = "lblMusteriIndirimi";
             lblMusteriIndirimi.Size = new Size(142, 20);
-            lblMusteriIndirimi.TabIndex = 15;
+            lblMusteriIndirimi.TabIndex = 16;
             lblMusteriIndirimi.Text = "-";
             lblMusteriIndirimi.TextAlign = ContentAlignment.MiddleRight;
             // 
@@ -310,7 +326,7 @@
             // 
             lblKmAsimBaslik.Location = new Point(14, 167);
             lblKmAsimBaslik.Name = "lblKmAsimBaslik";
-            lblKmAsimBaslik.TabIndex = 16;
+            lblKmAsimBaslik.TabIndex = 17;
             lblKmAsimBaslik.Text = "Km aşım bedeli:";
             lblKmAsimBaslik.AutoSize = true;
             // 
@@ -319,7 +335,7 @@
             lblKmAsim.Location = new Point(160, 167);
             lblKmAsim.Name = "lblKmAsim";
             lblKmAsim.Size = new Size(142, 20);
-            lblKmAsim.TabIndex = 17;
+            lblKmAsim.TabIndex = 18;
             lblKmAsim.Text = "-";
             lblKmAsim.TextAlign = ContentAlignment.MiddleRight;
             // 
@@ -327,7 +343,7 @@
             // 
             lblKaskoBaslik.Location = new Point(14, 194);
             lblKaskoBaslik.Name = "lblKaskoBaslik";
-            lblKaskoBaslik.TabIndex = 18;
+            lblKaskoBaslik.TabIndex = 19;
             lblKaskoBaslik.Text = "Kasko bedeli:";
             lblKaskoBaslik.AutoSize = true;
             // 
@@ -336,7 +352,7 @@
             lblKasko.Location = new Point(160, 194);
             lblKasko.Name = "lblKasko";
             lblKasko.Size = new Size(142, 20);
-            lblKasko.TabIndex = 19;
+            lblKasko.TabIndex = 20;
             lblKasko.Text = "-";
             lblKasko.TextAlign = ContentAlignment.MiddleRight;
             // 
@@ -344,7 +360,7 @@
             // 
             lblGecikmeBaslik.Location = new Point(14, 221);
             lblGecikmeBaslik.Name = "lblGecikmeBaslik";
-            lblGecikmeBaslik.TabIndex = 20;
+            lblGecikmeBaslik.TabIndex = 21;
             lblGecikmeBaslik.Text = "Gecikme bedeli:";
             lblGecikmeBaslik.AutoSize = true;
             // 
@@ -353,7 +369,7 @@
             lblGecikme.Location = new Point(160, 221);
             lblGecikme.Name = "lblGecikme";
             lblGecikme.Size = new Size(142, 20);
-            lblGecikme.TabIndex = 21;
+            lblGecikme.TabIndex = 22;
             lblGecikme.Text = "-";
             lblGecikme.TextAlign = ContentAlignment.MiddleRight;
             // 
@@ -361,7 +377,7 @@
             // 
             lblHasarBaslik.Location = new Point(14, 248);
             lblHasarBaslik.Name = "lblHasarBaslik";
-            lblHasarBaslik.TabIndex = 22;
+            lblHasarBaslik.TabIndex = 23;
             lblHasarBaslik.Text = "Hasar payı:";
             lblHasarBaslik.AutoSize = true;
             // 
@@ -370,7 +386,7 @@
             lblHasar.Location = new Point(160, 248);
             lblHasar.Name = "lblHasar";
             lblHasar.Size = new Size(142, 20);
-            lblHasar.TabIndex = 23;
+            lblHasar.TabIndex = 24;
             lblHasar.Text = "-";
             lblHasar.TextAlign = ContentAlignment.MiddleRight;
             // 
@@ -378,7 +394,7 @@
             // 
             lblKdvBaslik.Location = new Point(14, 275);
             lblKdvBaslik.Name = "lblKdvBaslik";
-            lblKdvBaslik.TabIndex = 24;
+            lblKdvBaslik.TabIndex = 25;
             lblKdvBaslik.Text = "KDV (%20):";
             lblKdvBaslik.AutoSize = true;
             // 
@@ -387,7 +403,7 @@
             lblKdv.Location = new Point(160, 275);
             lblKdv.Name = "lblKdv";
             lblKdv.Size = new Size(142, 20);
-            lblKdv.TabIndex = 25;
+            lblKdv.TabIndex = 26;
             lblKdv.Text = "-";
             lblKdv.TextAlign = ContentAlignment.MiddleRight;
             // 
@@ -395,7 +411,7 @@
             // 
             lblToplamBaslik.Location = new Point(14, 318);
             lblToplamBaslik.Name = "lblToplamBaslik";
-            lblToplamBaslik.TabIndex = 26;
+            lblToplamBaslik.TabIndex = 27;
             lblToplamBaslik.Text = "TOPLAM";
             lblToplamBaslik.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblToplamBaslik.AutoSize = true;
@@ -405,7 +421,7 @@
             lblToplam.Location = new Point(120, 314);
             lblToplam.Name = "lblToplam";
             lblToplam.Size = new Size(182, 28);
-            lblToplam.TabIndex = 27;
+            lblToplam.TabIndex = 28;
             lblToplam.Text = "-";
             lblToplam.TextAlign = ContentAlignment.MiddleRight;
             lblToplam.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
@@ -416,7 +432,7 @@
             lblDetayDurum.Location = new Point(14, 354);
             lblDetayDurum.Name = "lblDetayDurum";
             lblDetayDurum.Size = new Size(288, 20);
-            lblDetayDurum.TabIndex = 28;
+            lblDetayDurum.TabIndex = 29;
             lblDetayDurum.Text = "-";
             lblDetayDurum.ForeColor = Color.FromArgb(100, 116, 139);
             lblDetayDurum.Font = new Font("Segoe UI", 9F);
@@ -452,6 +468,7 @@
             Controls.Add(btnYeniKiralama);
             Controls.Add(btnTeslimAl);
             Controls.Add(btnOdemeAl);
+            Controls.Add(btnIptalEt);
             Controls.Add(chkAcik);
             Controls.Add(dgvKiralamalar);
             Controls.Add(grpDetay);
@@ -472,6 +489,7 @@
         private Button btnYeniKiralama;
         private Button btnTeslimAl;
         private Button btnOdemeAl;
+        private Button btnIptalEt;
         private CheckBox chkAcik;
         private DataGridView dgvKiralamalar;
         private GroupBox grpDetay;

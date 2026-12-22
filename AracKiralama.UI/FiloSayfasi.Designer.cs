@@ -44,6 +44,7 @@
             pnlKartGelir = new Panel();
             lblGelirBaslik = new Label();
             lblGelirDeger = new Label();
+            lblAra = new Label();
             txtAra = new TextBox();
             chkMusait = new CheckBox();
             btnAracEkle = new Button();
@@ -233,20 +234,28 @@
             lblGelirDeger.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             lblGelirDeger.AutoSize = true;
             // 
+            // lblAra
+            // 
+            lblAra.Location = new Point(24, 183);
+            lblAra.Name = "lblAra";
+            lblAra.TabIndex = 17;
+            lblAra.Text = "Ara:";
+            lblAra.AutoSize = true;
+            // 
             // txtAra
             // 
-            txtAra.Location = new Point(24, 180);
+            txtAra.Location = new Point(62, 180);
             txtAra.Name = "txtAra";
-            txtAra.Size = new Size(240, 25);
-            txtAra.TabIndex = 17;
-            txtAra.PlaceholderText = "Plaka, marka veya model ara...";
+            txtAra.Size = new Size(204, 25);
+            txtAra.TabIndex = 18;
+            txtAra.PlaceholderText = "Plaka, marka veya model";
             txtAra.TextChanged += txtAra_TextChanged;
             // 
             // chkMusait
             // 
             chkMusait.Location = new Point(282, 182);
             chkMusait.Name = "chkMusait";
-            chkMusait.TabIndex = 18;
+            chkMusait.TabIndex = 19;
             chkMusait.AutoSize = true;
             chkMusait.Text = "Sadece müsait araçlar";
             chkMusait.CheckedChanged += chkMusait_CheckedChanged;
@@ -256,7 +265,7 @@
             btnAracEkle.Location = new Point(560, 174);
             btnAracEkle.Name = "btnAracEkle";
             btnAracEkle.Size = new Size(100, 34);
-            btnAracEkle.TabIndex = 19;
+            btnAracEkle.TabIndex = 20;
             btnAracEkle.BackColor = Color.FromArgb(22, 163, 74);
             btnAracEkle.Cursor = Cursors.Hand;
             btnAracEkle.FlatAppearance.BorderSize = 0;
@@ -272,7 +281,7 @@
             btnBakimaAl.Location = new Point(668, 174);
             btnBakimaAl.Name = "btnBakimaAl";
             btnBakimaAl.Size = new Size(96, 34);
-            btnBakimaAl.TabIndex = 20;
+            btnBakimaAl.TabIndex = 21;
             btnBakimaAl.BackColor = Color.FromArgb(51, 65, 85);
             btnBakimaAl.Cursor = Cursors.Hand;
             btnBakimaAl.FlatAppearance.BorderSize = 0;
@@ -288,7 +297,7 @@
             btnBakimdanCikar.Location = new Point(772, 174);
             btnBakimdanCikar.Name = "btnBakimdanCikar";
             btnBakimdanCikar.Size = new Size(110, 34);
-            btnBakimdanCikar.TabIndex = 21;
+            btnBakimdanCikar.TabIndex = 22;
             btnBakimdanCikar.BackColor = Color.FromArgb(51, 65, 85);
             btnBakimdanCikar.Cursor = Cursors.Hand;
             btnBakimdanCikar.FlatAppearance.BorderSize = 0;
@@ -304,7 +313,7 @@
             btnAracSil.Location = new Point(890, 174);
             btnAracSil.Name = "btnAracSil";
             btnAracSil.Size = new Size(76, 34);
-            btnAracSil.TabIndex = 22;
+            btnAracSil.TabIndex = 23;
             btnAracSil.BackColor = Color.FromArgb(220, 38, 38);
             btnAracSil.Cursor = Cursors.Hand;
             btnAracSil.FlatAppearance.BorderSize = 0;
@@ -321,7 +330,7 @@
             dgvAraclar.Location = new Point(24, 222);
             dgvAraclar.Name = "dgvAraclar";
             dgvAraclar.Size = new Size(942, 434);
-            dgvAraclar.TabIndex = 23;
+            dgvAraclar.TabIndex = 24;
             dgvAraclar.AllowUserToAddRows = false;
             dgvAraclar.AllowUserToDeleteRows = false;
             dgvAraclar.AllowUserToResizeRows = false;
@@ -334,7 +343,7 @@
             dgvAraclar.RowHeadersVisible = false;
             dgvAraclar.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvAraclar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvAraclar.SelectionChanged += dgvAraclar_SelectionChanged;
+            dgvAraclar.CurrentCellChanged += dgvAraclar_CurrentCellChanged;
             dgvAraclar.CellFormatting += dgvAraclar_CellFormatting;
             // 
             // colPlaka
@@ -427,7 +436,7 @@
             // 
             lblUcret.Location = new Point(24, 677);
             lblUcret.Name = "lblUcret";
-            lblUcret.TabIndex = 24;
+            lblUcret.TabIndex = 25;
             lblUcret.Text = "Seçili aracın günlük ücreti (TL):";
             lblUcret.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblUcret.AutoSize = true;
@@ -437,7 +446,7 @@
             nudUcret.Location = new Point(240, 673);
             nudUcret.Name = "nudUcret";
             nudUcret.Size = new Size(120, 25);
-            nudUcret.TabIndex = 25;
+            nudUcret.TabIndex = 26;
             nudUcret.Maximum = new decimal(100000);
             nudUcret.Minimum = new decimal(0);
             nudUcret.Value = new decimal(0);
@@ -450,7 +459,7 @@
             btnUcretGuncelle.Location = new Point(370, 669);
             btnUcretGuncelle.Name = "btnUcretGuncelle";
             btnUcretGuncelle.Size = new Size(130, 33);
-            btnUcretGuncelle.TabIndex = 26;
+            btnUcretGuncelle.TabIndex = 27;
             btnUcretGuncelle.BackColor = Color.FromArgb(13, 148, 136);
             btnUcretGuncelle.Cursor = Cursors.Hand;
             btnUcretGuncelle.FlatAppearance.BorderSize = 0;
@@ -465,7 +474,7 @@
             // 
             lblRenkler.Location = new Point(520, 677);
             lblRenkler.Name = "lblRenkler";
-            lblRenkler.TabIndex = 27;
+            lblRenkler.TabIndex = 28;
             lblRenkler.Text = "Turuncu satır: kirada   ·   Gri satır: bakımda";
             lblRenkler.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblRenkler.ForeColor = Color.FromArgb(100, 116, 139);
@@ -494,6 +503,7 @@
             Controls.Add(pnlKartKirada);
             Controls.Add(pnlKartBakimda);
             Controls.Add(pnlKartGelir);
+            Controls.Add(lblAra);
             Controls.Add(txtAra);
             Controls.Add(chkMusait);
             Controls.Add(btnAracEkle);
@@ -543,6 +553,7 @@
         private Panel pnlKartGelir;
         private Label lblGelirBaslik;
         private Label lblGelirDeger;
+        private Label lblAra;
         private TextBox txtAra;
         private CheckBox chkMusait;
         private Button btnAracEkle;

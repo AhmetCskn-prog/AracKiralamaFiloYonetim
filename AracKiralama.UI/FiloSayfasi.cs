@@ -57,7 +57,7 @@ namespace AracKiralama.UI
             Yenile();
         }
 
-        private void dgvAraclar_SelectionChanged(object sender, EventArgs e)
+        private void dgvAraclar_CurrentCellChanged(object sender, EventArgs e)
         {
             if (SeciliArac != null)
                 nudUcret.Value = SeciliArac.GunlukUcret;

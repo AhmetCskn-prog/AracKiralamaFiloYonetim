@@ -1,3 +1,4 @@
+using AracKiralama.Core.Modeller;
 using AracKiralama.Core.Olusturucular;
 using AracKiralama.Core.Yonetim;
 
@@ -5,20 +6,30 @@ namespace AracKiralama.UI
 {
     public partial class MusteriSayfasi : UserControl, ISayfa
     {
-        private readonly MusteriYoneticisi musteriler;
+        private readonly KiralamaSistemi sistem;
 
-        public MusteriSayfasi(MusteriYoneticisi musteriler)
+        public MusteriSayfasi(KiralamaSistemi sistem)
         {
             InitializeComponent();
-            this.musteriler = musteriler;
+            this.sistem = sistem;
             dgvMusteriler.AutoGenerateColumns = false;
             dtpEhliyet.MaxDate = DateTime.Today;
-            cmbTur.DataSource = musteriler.MusteriTurleri;
+            cmbTur.DataSource = sistem.Musteriler.MusteriTurleri;
+        }
+
+        private Musteri SeciliMusteri
+        {
+            get
+            {
+                if (dgvMusteriler.CurrentRow == null)
+                    return null;
+                return (Musteri)dgvMusteriler.CurrentRow.DataBoundItem;
+            }
         }
 
         public void Yenile()
         {
-            dgvMusteriler.DataSource = musteriler.TumMusteriler();
+            dgvMusteriler.DataSource = sistem.Musteriler.Ara(txtAra.Text);
         }
 
         // Etiketler seçilen türün nesnesinden okunuyor, formda tür kontrolü yapılmıyor.
@@ -39,7 +50,7 @@ namespace AracKiralama.UI
             try
             {
                 MusteriOlusturucu tur = (MusteriOlusturucu)cmbTur.SelectedItem;
-                musteriler.MusteriEkle(tur.Olustur(txtKimlik.Text, txtAd.Text, txtTel.Text, dtpEhliyet.Value, txtFirma.Text));
+                sistem.Musteriler.MusteriEkle(tur.Olustur(txtKimlik.Text, txtAd.Text, txtTel.Text, dtpEhliyet.Value, txtFirma.Text));
                 Yenile();
                 txtKimlik.Clear();
                 txtAd.Clear();
@@ -51,6 +62,30 @@ namespace AracKiralama.UI
             {
                 Mesaj.Hata(hata.Message);
             }
+        }
+
+        private void btnSil_Click(object sender, EventArgs e)
+        {
+            if (SeciliMusteri == null)
+            {
+                Mesaj.Hata("Önce listeden bir müşteri seçiniz.");
+                return;
+            }
+            if (!Mesaj.Onay(SeciliMusteri.GorunenAd + " silinsin mi?")) return;
+            try
+            {
+                sistem.MusteriSil(SeciliMusteri);
+                Yenile();
+            }
+            catch (Exception hata)
+            {
+                Mesaj.Hata(hata.Message);
+            }
+        }
+
+        private void txtAra_TextChanged(object sender, EventArgs e)
+        {
+            Yenile();
         }
 
         private bool AlanlarDoluMu()

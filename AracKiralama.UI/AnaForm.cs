@@ -14,7 +14,7 @@ namespace AracKiralama.UI
             lblTarih.Text = DateTime.Today.ToString("dd MMMM yyyy");
 
             sayfalar.Add(btnFilo, new FiloSayfasi(sistem));
-            sayfalar.Add(btnMusteriler, new MusteriSayfasi(sistem.Musteriler));
+            sayfalar.Add(btnMusteriler, new MusteriSayfasi(sistem));
             sayfalar.Add(btnKiralamalar, new KiralamaSayfasi(sistem));
             sayfalar.Add(btnRaporlar, new RaporSayfasi(sistem));
 

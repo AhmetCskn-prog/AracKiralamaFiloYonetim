@@ -44,6 +44,9 @@
             lblFirma = new Label();
             txtFirma = new TextBox();
             btnEkle = new Button();
+            lblAra = new Label();
+            txtAra = new TextBox();
+            btnSil = new Button();
             dgvMusteriler = new DataGridView();
             hataGosterici = new ErrorProvider(components);
             colTur = new DataGridViewTextBoxColumn();
@@ -205,13 +208,46 @@
             btnEkle.UseVisualStyleBackColor = false;
             btnEkle.Click += btnEkle_Click;
             // 
+            // lblAra
+            // 
+            lblAra.Location = new Point(24, 255);
+            lblAra.Name = "lblAra";
+            lblAra.TabIndex = 16;
+            lblAra.Text = "Ara:";
+            lblAra.AutoSize = true;
+            // 
+            // txtAra
+            // 
+            txtAra.Location = new Point(62, 252);
+            txtAra.Name = "txtAra";
+            txtAra.Size = new Size(260, 25);
+            txtAra.TabIndex = 17;
+            txtAra.PlaceholderText = "Ad, firma veya kimlik no";
+            txtAra.TextChanged += txtAra_TextChanged;
+            // 
+            // btnSil
+            // 
+            btnSil.Location = new Point(826, 246);
+            btnSil.Name = "btnSil";
+            btnSil.Size = new Size(140, 34);
+            btnSil.TabIndex = 18;
+            btnSil.BackColor = Color.FromArgb(220, 38, 38);
+            btnSil.Cursor = Cursors.Hand;
+            btnSil.FlatAppearance.BorderSize = 0;
+            btnSil.FlatStyle = FlatStyle.Flat;
+            btnSil.ForeColor = Color.White;
+            btnSil.Text = "Müşteriyi Sil";
+            btnSil.UseVisualStyleBackColor = false;
+            btnSil.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnSil.Click += btnSil_Click;
+            // 
             // dgvMusteriler
             // 
             dgvMusteriler.Columns.AddRange(new DataGridViewColumn[] { colTur, colKimlik, colAd, colTel, colEhliyet, colTamamlanan, colIndirim });
-            dgvMusteriler.Location = new Point(24, 250);
+            dgvMusteriler.Location = new Point(24, 290);
             dgvMusteriler.Name = "dgvMusteriler";
-            dgvMusteriler.Size = new Size(942, 446);
-            dgvMusteriler.TabIndex = 16;
+            dgvMusteriler.Size = new Size(942, 406);
+            dgvMusteriler.TabIndex = 19;
             dgvMusteriler.AllowUserToAddRows = false;
             dgvMusteriler.AllowUserToDeleteRows = false;
             dgvMusteriler.AllowUserToResizeRows = false;
@@ -306,6 +342,9 @@
             Controls.Add(lblBaslik);
             Controls.Add(lblAltBaslik);
             Controls.Add(grpYeni);
+            Controls.Add(lblAra);
+            Controls.Add(txtAra);
+            Controls.Add(btnSil);
             Controls.Add(dgvMusteriler);
             Font = new Font("Segoe UI", 9.75F);
             Name = "MusteriSayfasi";
@@ -336,6 +375,9 @@
         private Label lblFirma;
         private TextBox txtFirma;
         private Button btnEkle;
+        private Label lblAra;
+        private TextBox txtAra;
+        private Button btnSil;
         private DataGridView dgvMusteriler;
         private ErrorProvider hataGosterici;
         private DataGridViewTextBoxColumn colTur;
