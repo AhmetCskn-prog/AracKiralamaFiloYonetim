@@ -34,6 +34,15 @@ namespace AracKiralama.Core.Yonetim
             return rapor.ToString();
         }
 
+        public void DosyayaKaydet(string dosyaYolu, string rapor)
+        {
+            if (string.IsNullOrWhiteSpace(dosyaYolu))
+                throw new ArgumentException("Dosya adı boş olamaz.");
+            if (string.IsNullOrWhiteSpace(rapor))
+                throw new ArgumentException("Kaydedilecek rapor boş.");
+            File.WriteAllText(dosyaYolu, rapor, Encoding.UTF8);
+        }
+
         private static StringBuilder BaslikYaz(string baslik)
         {
             StringBuilder rapor = new StringBuilder();

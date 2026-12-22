@@ -16,6 +16,17 @@ namespace AracKiralama.Core.Yonetim
         public KiralamaYoneticisi Kiralamalar { get { return kiralamalar; } }
         public RaporOlusturucu Raporlar { get { return raporlar; } }
 
+        // Açık kiralaması olan müşteri silinemez. Kontrol iki yöneticiyi de
+        // ilgilendirdiği için bu sınıfta yapılıyor.
+        public void MusteriSil(Musteri musteri)
+        {
+            if (musteri == null)
+                throw new ArgumentException("Müşteri seçilmelidir.");
+            if (kiralamalar.AcikKiralamasiVarMi(musteri))
+                throw new InvalidOperationException("Açık kiralaması olan müşteri silinemez.");
+            musteriler.MusteriSil(musteri);
+        }
+
         // Program açıldığında denemek için hazır kayıtlar (kişi ve firmalar hayalidir)
         public void OrnekVeriYukle()
         {

@@ -32,5 +32,22 @@ namespace AracKiralama.Core.Yonetim
         {
             return musteriler.Values.ToList();
         }
+
+        // Ad, firma adı veya kimlik/vergi no içinde arama yapar.
+        public List<Musteri> Ara(string metin)
+        {
+            string aranan = (metin ?? "").Trim();
+            return musteriler.Values.Where(m => m.GorunenAd.Contains(aranan, StringComparison.CurrentCultureIgnoreCase)
+                || m.KimlikNo.Contains(aranan)).ToList();
+        }
+
+        // internal: açık kiralama kontrolü KiralamaSistemi.MusteriSil() içinde yapıldığı için
+        // formlar bu metodu doğrudan çağıramaz.
+        internal void MusteriSil(Musteri musteri)
+        {
+            if (musteri == null || !musteriler.ContainsKey(musteri.KimlikNo))
+                throw new InvalidOperationException("Müşteri bulunamadı.");
+            musteriler.Remove(musteri.KimlikNo);
+        }
     }
 }
