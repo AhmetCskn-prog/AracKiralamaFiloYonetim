@@ -92,6 +92,11 @@ namespace AracKiralama.UI
         private void btnTeslimAl_Click(object sender, EventArgs e)
         {
             if (!KiralamaSecildiMi()) return;
+            if (!SeciliKiralama.DevamEdiyorMu)
+            {
+                Mesaj.Hata("Bu kiralama devam etmiyor, araç teslim alınamaz.");
+                return;
+            }
             using (TeslimForm form = new TeslimForm(sistem.Kiralamalar, SeciliKiralama))
             {
                 form.ShowDialog(FindForm());
@@ -102,9 +107,11 @@ namespace AracKiralama.UI
         private void btnIptalEt_Click(object sender, EventArgs e)
         {
             if (!KiralamaSecildiMi()) return;
-            if (!Mesaj.Onay(SeciliKiralama.KiralamaNo + " numaralı kiralama iptal edilsin mi?")) return;
             try
             {
+                // Onay sadece iptal edilebilecek kiralamada sorulur, diğerlerinde Core hata mesajı verir.
+                if (SeciliKiralama.DevamEdiyorMu && !Mesaj.Onay(SeciliKiralama.KiralamaNo + " numaralı kiralama iptal edilsin mi?"))
+                    return;
                 sistem.Kiralamalar.KiralamaIptalEt(SeciliKiralama);
                 Yenile();
             }
@@ -119,9 +126,11 @@ namespace AracKiralama.UI
             if (!KiralamaSecildiMi()) return;
 
             IOdenebilir odeme = SeciliKiralama;
-            if (!Mesaj.Onay(odeme.OdenecekTutar.ToString("C2") + " tutarında ödeme alınsın mı?")) return;
             try
             {
+                // Onay sadece ödeme bekleyen kiralamada sorulur, diğerlerinde Core hata mesajı verir.
+                if (SeciliKiralama.OdemeBekliyorMu && !Mesaj.Onay(odeme.OdenecekTutar.ToString("C2") + " tutarında ödeme alınsın mı?"))
+                    return;
                 odeme.OdemeYap();
                 Yenile();
             }
