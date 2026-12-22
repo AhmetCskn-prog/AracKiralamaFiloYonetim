@@ -16,6 +16,7 @@ namespace AracKiralama.Core.Modeller
         private int gunSayisi;
         private int gidilenKm;
         private int gecikmeGunu;
+        private decimal hasarTutari;
         private FiyatDetayi fiyat;
         private KiralamaDurumu durum;
 
@@ -75,8 +76,20 @@ namespace AracKiralama.Core.Modeller
             }
         }
 
+        public decimal HasarTutari
+        {
+            get { return hasarTutari; }
+            private set
+            {
+                if (value < 0)
+                    throw new ArgumentException("Hasar tutarı negatif olamaz.");
+                hasarTutari = value;
+            }
+        }
+
         // Tabloda gösterim için kullanılan özellikler
-        public string MusteriAdi { get { return musteri.AdSoyad; } }
+        public string MusteriAdi { get { return musteri.GorunenAd; } }
+        public string AracPlaka { get { return arac.Plaka; } }
         public string AracBilgisi { get { return arac.ToString(); } }
         public string PaketAdi { get { return paket.Ad; } }
         public string KaskoAdi { get { return kasko.Ad; } }
@@ -104,8 +117,8 @@ namespace AracKiralama.Core.Modeller
             durum = KiralamaDurumu.Odendi;
         }
 
-        // Araç geri geldiğinde gerçek km ve gecikmeye göre son fiyat kaydedilir.
-        public void TeslimEt(int gidilenKm, int gecikmeGunu, FiyatDetayi sonFiyat)
+        // Araç geri geldiğinde gerçek km, gecikme ve hasara göre son fiyat kaydedilir.
+        public void TeslimEt(int gidilenKm, int gecikmeGunu, decimal hasarTutari, FiyatDetayi sonFiyat)
         {
             if (durum != KiralamaDurumu.Aktif)
                 throw new InvalidOperationException("Bu araç zaten teslim alınmış.");
@@ -114,6 +127,7 @@ namespace AracKiralama.Core.Modeller
 
             GidilenKm = gidilenKm;
             GecikmeGunu = gecikmeGunu;
+            HasarTutari = hasarTutari;
             arac.TeslimAl(gidilenKm);
             fiyat = sonFiyat;
             durum = KiralamaDurumu.TeslimAlindi;
@@ -121,7 +135,7 @@ namespace AracKiralama.Core.Modeller
 
         public string RaporSatiriOlustur()
         {
-            return $"#{kiralamaNo,-5} {baslangicTarihi:dd.MM.yyyy}  {musteri.AdSoyad,-22} {arac.Plaka,-12} {gunSayisi,3} gün  {OdenecekTutar,12:N2} TL   {DurumMetni}";
+            return $"#{kiralamaNo,-5} {baslangicTarihi:dd.MM.yyyy}  {musteri.GorunenAd,-40} {arac.Plaka,-12} {gunSayisi,3} gün  {OdenecekTutar,12:N2} TL   {DurumMetni}";
         }
     }
 }

@@ -38,10 +38,18 @@ namespace AracKiralama.Core.Yonetim
             return new List<Kiralama>(kiralamalar);
         }
 
-        // Kiralama başlamadan önce tahmini tutarı gösterir.
-        public FiyatDetayi FiyatTeklifiAl(Arac arac, KiralamaPaketi paket, KaskoPaketi kasko, int gun, int tahminiKm)
+        // Açık: ödemesi henüz alınmamış kiralamalar
+        public List<Kiralama> Listele(bool sadeceAciklar)
         {
-            return motor.Hesapla(arac, paket, kasko, gun, tahminiKm, 0);
+            if (!sadeceAciklar)
+                return TumKiralamalar();
+            return kiralamalar.Where(k => !k.OdendiMi).ToList();
+        }
+
+        // Kiralama başlamadan önce tahmini tutarı gösterir (gecikme ve hasar yok sayılır).
+        public FiyatDetayi FiyatTeklifiAl(Musteri musteri, Arac arac, KiralamaPaketi paket, KaskoPaketi kasko, int gun, int tahminiKm)
+        {
+            return motor.Hesapla(musteri, arac, paket, kasko, gun, tahminiKm, 0, 0);
         }
 
         public string KampanyaBilgisi(Arac arac)
@@ -51,10 +59,7 @@ namespace AracKiralama.Core.Yonetim
 
         public Kiralama KiralamaBaslat(Musteri musteri, Arac arac, KiralamaPaketi paket, KaskoPaketi kasko, int gun, int tahminiKm)
         {
-            if (musteri == null)
-                throw new ArgumentException("Müşteri seçilmelidir.");
-
-            FiyatDetayi teklif = FiyatTeklifiAl(arac, paket, kasko, gun, tahminiKm);
+            FiyatDetayi teklif = FiyatTeklifiAl(musteri, arac, paket, kasko, gun, tahminiKm);
 
             if (musteri.EhliyetYili < arac.MinimumEhliyetYili)
                 throw new InvalidOperationException(arac.TurAdi + " kiralamak için en az " + arac.MinimumEhliyetYili + " yıllık ehliyet gereklidir.");
@@ -66,7 +71,7 @@ namespace AracKiralama.Core.Yonetim
             return kiralama;
         }
 
-        public void AracTeslimAl(Kiralama kiralama, int donusKm, int gecikmeGunu)
+        public void AracTeslimAl(Kiralama kiralama, int donusKm, int gecikmeGunu, decimal hasarTutari)
         {
             if (kiralama == null)
                 throw new ArgumentException("Kiralama seçilmelidir.");
@@ -77,8 +82,12 @@ namespace AracKiralama.Core.Yonetim
             if (gidilenKm < 0)
                 throw new ArgumentException("Dönüş kilometresi, aracın çıkış kilometresinden (" + kiralama.Arac.Kilometre + ") küçük olamaz.");
 
-            FiyatDetayi sonFiyat = motor.Hesapla(kiralama.Arac, kiralama.Paket, kiralama.Kasko, kiralama.GunSayisi, gidilenKm, gecikmeGunu);
-            kiralama.TeslimEt(gidilenKm, gecikmeGunu, sonFiyat);
+            FiyatDetayi sonFiyat = motor.Hesapla(kiralama.Musteri, kiralama.Arac, kiralama.Paket, kiralama.Kasko,
+                kiralama.GunSayisi, gidilenKm, gecikmeGunu, hasarTutari);
+            kiralama.TeslimEt(gidilenKm, gecikmeGunu, hasarTutari, sonFiyat);
+
+            // Sadakat indirimi için tamamlanan kiralama sayısı artırılıyor.
+            kiralama.Musteri.KiralamaTamamlandi();
         }
 
         public decimal ToplamGelir()
