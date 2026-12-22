@@ -109,7 +109,19 @@ namespace AracKiralama.Core.Modeller
         // Devam eden veya ödemesi bekleyen kiralama "açık" sayılır.
         public bool AcikMi
         {
-            get { return durum == KiralamaDurumu.Aktif || durum == KiralamaDurumu.TeslimAlindi; }
+            get { return DevamEdiyorMu || OdemeBekliyorMu; }
+        }
+
+        // Araç henüz teslim alınmadı: teslim alma ve iptal sadece bu durumda yapılabilir.
+        public bool DevamEdiyorMu
+        {
+            get { return durum == KiralamaDurumu.Aktif; }
+        }
+
+        // Araç teslim alındı ama ödeme alınmadı.
+        public bool OdemeBekliyorMu
+        {
+            get { return durum == KiralamaDurumu.TeslimAlindi; }
         }
 
         // IOdenebilir (iptal edilen kiralamada ödenecek tutar yoktur)
