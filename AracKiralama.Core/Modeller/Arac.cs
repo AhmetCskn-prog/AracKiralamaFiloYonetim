@@ -113,6 +113,12 @@ namespace AracKiralama.Core.Modeller
             get { return kilometre - sonBakimKilometresi >= BakimAraligiKm; }
         }
 
+        // Bir sonraki bakıma kaç km kaldığı (bakım zamanı geçtiyse 0)
+        public int BakimaKalanKm
+        {
+            get { return Math.Max(0, BakimAraligiKm - (kilometre - sonBakimKilometresi)); }
+        }
+
         // Türetilen sınıfların doldurmak zorunda olduğu üyeler
         public abstract string TurAdi { get; }
         public abstract string OzellikBilgisi { get; }
