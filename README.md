@@ -1,32 +1,34 @@
-# Araç Kiralama ve Filo Yönetim Sistemi
+# CY Oto Kiralama - Araç Kiralama ve Filo Yönetim Sistemi
 
-BIL2109 Nesneye Yönelik Programlama dersi dönem projesi. C# ve Windows Forms ile yazılmıştır.
+BIL2109 Nesneye Yönelik Programlama dersi dönem projesi. C# ve Windows Forms (.NET 8) ile yazılmıştır.
 
-![Ana ekran](ekran_goruntuleri/ana_ekran.png)
+![Filo ekranı](ekran_goruntuleri/ana_ekran.png)
 
-## Özellikler
+## Neler yapılabiliyor?
 
-- Otomobil, kamyonet, motosiklet ve elektrikli araç kaydı
-- Araç arama, bakıma alma, ücret güncelleme
-- Müşteri kaydı ve ehliyet yılı kontrolü
-- Üç kiralama paketi ve üç kasko paketi
-- Gün ve kilometreye göre kira hesaplama, teslimde gecikme ve km aşım bedeli
-- Filo, müşteri, kiralama ve gelir raporları
+- Otomobil, kamyonet, motosiklet ve elektrikli araç kaydı; bakıma alma ve bakıma kalan km takibi
+- Bireysel (T.C. no) ve kurumsal (vergi no) müşteri kaydı
+- Üç kiralama paketi (Standart, Ekonomik, Sınırsız Km) ve üç kasko paketi (Temel, Geniş, Tam)
+- Gün ve kilometreye göre kira hesabı; kampanya, sadakat ve kurumsal indirimleri
+- Teslimde km aşımı, gecikme ve hasar bedeli (hasarın ne kadarını müşterinin ödeyeceğini kasko belirler)
+- Filo, müşteri, kiralama ve gelir raporları; raporu metin dosyasına kaydetme
+
+![Kiralamalar](ekran_goruntuleri/kiralamalar.png)
 
 ![Yeni kiralama](ekran_goruntuleri/yeni_kiralama.png)
 
 ## Proje yapısı
 
-| Klasör | İçerik |
+| Proje | İçerik |
 | --- | --- |
 | `AracKiralama.Core` | Model sınıfları, arayüzler, paketler, hesaplama motoru, yönetici sınıflar |
-| `AracKiralama.UI` | Windows Forms ekranları |
+| `AracKiralama.UI` | Yan menülü ana form, sayfalar ve diğer formlar |
 
 Sınıf diyagramı ve açıklamalar `PROJE_RAPORU.pdf` dosyasındadır.
 
 ## Çalıştırma
 
-Visual Studio 2022 ile `AracKiralamaFiloYonetim.sln` dosyasını açıp F5'e basın. .NET 8 SDK gerekir.
+Visual Studio ile `AracKiralamaFiloYonetim.sln` dosyasını açıp F5'e basın. .NET 8 SDK gerekir.
 
 Komut satırından:
 
@@ -34,7 +36,7 @@ Komut satırından:
 dotnet run --project AracKiralama.UI
 ```
 
-Kayıtlar bellekte tutulur, program her açıldığında örnek verilerle başlar.
+Kayıtlar bellekte tutulur; program her açıldığında örnek verilerle başlar.
 
 ## Grup
 
