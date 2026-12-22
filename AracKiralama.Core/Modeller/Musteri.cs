@@ -2,31 +2,20 @@ using AracKiralama.Core.Arayuzler;
 
 namespace AracKiralama.Core.Modeller
 {
-    public class Musteri : IRaporlanabilir
+    // Bireysel ve kurumsal müşterilerin ortak sınıfı.
+    // İndirim kuralı müşteri türüne göre değiştiği için abstract bırakıldı.
+    public abstract class Musteri : IRaporlanabilir
     {
-        private string tcNo;
         private string adSoyad;
         private string telefon;
         private DateTime ehliyetTarihi;
+        private int tamamlananKiralama;
 
-        public Musteri(string tcNo, string adSoyad, string telefon, DateTime ehliyetTarihi)
+        protected Musteri(string adSoyad, string telefon, DateTime ehliyetTarihi)
         {
-            TcNo = tcNo;
             AdSoyad = adSoyad;
             Telefon = telefon;
             EhliyetTarihi = ehliyetTarihi;
-        }
-
-        public string TcNo
-        {
-            get { return tcNo; }
-            private set
-            {
-                string temiz = (value ?? "").Trim();
-                if (temiz.Length != 11 || !SadeceRakamMi(temiz) || temiz[0] == '0')
-                    throw new ArgumentException("T.C. kimlik numarası 11 haneli olmalı ve 0 ile başlamamalıdır.");
-                tcNo = temiz;
-            }
         }
 
         public string AdSoyad
@@ -75,17 +64,41 @@ namespace AracKiralama.Core.Modeller
             }
         }
 
+        public int TamamlananKiralama
+        {
+            get { return tamamlananKiralama; }
+        }
+
+        public abstract string KimlikNo { get; }
+        public abstract string MusteriTuru { get; }
+        public abstract string IndirimAciklamasi { get; }
+
+        // Kampanya düşüldükten sonra kalan kira bedeli üzerinden indirim tutarını verir.
+        public abstract decimal IndirimHesapla(decimal kiraBedeli);
+
+        // Listelerde görünen ad. Kurumsal müşteride firma adı da eklenir.
+        public virtual string GorunenAd
+        {
+            get { return adSoyad; }
+        }
+
+        // internal: sadece Core projesi içinden çağrılabilir, formlar bu sayıyı değiştiremez.
+        internal void KiralamaTamamlandi()
+        {
+            tamamlananKiralama++;
+        }
+
         public string RaporSatiriOlustur()
         {
-            return $"{tcNo,-13} {adSoyad,-26} {telefon,-13} Ehliyet: {EhliyetYili} yıl";
+            return $"{MusteriTuru,-10} {KimlikNo,-13} {GorunenAd,-40} {telefon,-13} {tamamlananKiralama,3} kiralama   {IndirimAciklamasi}";
         }
 
         public override string ToString()
         {
-            return adSoyad + " (" + tcNo + ")";
+            return GorunenAd + " (" + KimlikNo + ")";
         }
 
-        private static bool SadeceRakamMi(string metin)
+        protected static bool SadeceRakamMi(string metin)
         {
             foreach (char karakter in metin)
             {
