@@ -7,10 +7,12 @@ BIL2109 Nesneye Yönelik Programlama dersi dönem projesi. C# ve Windows Forms (
 ## Neler yapılabiliyor?
 
 - Otomobil, kamyonet, motosiklet ve elektrikli araç kaydı; bakıma alma ve bakıma kalan km takibi
-- Bireysel (T.C. no) ve kurumsal (vergi no) müşteri kaydı
+- Bireysel (T.C. no) ve kurumsal (vergi no) müşteri kaydı, müşteri arama ve silme
 - Üç kiralama paketi (Standart, Ekonomik, Sınırsız Km) ve üç kasko paketi (Temel, Geniş, Tam)
 - Gün ve kilometreye göre kira hesabı; kampanya, sadakat ve kurumsal indirimleri
 - Teslimde km aşımı, gecikme ve hasar bedeli (hasarın ne kadarını müşterinin ödeyeceğini kasko belirler)
+- Yanlış açılan kiralamayı araç teslim alınmadan iptal etme
+- Kurallar: ehliyet süresi kontrolü, kiradaki araç ve açık kiralaması olan müşteri silinemez
 - Filo, müşteri, kiralama ve gelir raporları; raporu metin dosyasına kaydetme
 
 ![Kiralamalar](ekran_goruntuleri/kiralamalar.png)
@@ -37,6 +39,8 @@ dotnet run --project AracKiralama.UI
 ```
 
 Kayıtlar bellekte tutulur; program her açıldığında örnek verilerle başlar.
+
+Formlarda Enter kaydet, Esc vazgeç olarak çalışır.
 
 ## Grup
 
