@@ -13,6 +13,8 @@ namespace AracKiralama.UI
             InitializeComponent();
             this.sistem = sistem;
             dgvKiralamalar.AutoGenerateColumns = false;
+            // Pencere başka ölçekli bir ekrana taşınırsa ölçekleme bittikten sonra tekrar hizala.
+            DpiChangedAfterParent += (s, e) => BeginInvoke(new Action(TutarlariHizala));
         }
 
         private Kiralama SeciliKiralama
@@ -54,6 +56,24 @@ namespace AracKiralama.UI
             lblKdv.Text = fiyat.Kdv.ToString("C2");
             lblToplam.Text = kiralama.OdenecekTutar.ToString("C2");
             lblDetayDurum.Text = "Durum: " + kiralama.DurumMetni;
+            TutarlariHizala();
+        }
+
+        // Ekran ölçeği (DPI) değişince tutarlar kutunun dışına taşmasın diye
+        // sağdaki tutar etiketleri kutunun o anki genişliğine göre yerleştirilir.
+        private void TutarlariHizala()
+        {
+            int bosluk = lblDetayBaslik.Left;
+            int orta = grpDetay.ClientSize.Width / 2;
+            int sagKenar = grpDetay.ClientSize.Width - bosluk;
+
+            Label[] tutarlar = { lblKira, lblKampanya, lblMusteriIndirimi, lblKmAsim, lblKasko,
+                                 lblGecikme, lblHasar, lblKdv, lblToplam };
+            foreach (Label etiket in tutarlar)
+            {
+                etiket.Left = orta;
+                etiket.Width = sagKenar - orta;
+            }
         }
 
         private bool KiralamaSecildiMi()

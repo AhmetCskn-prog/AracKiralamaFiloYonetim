@@ -382,6 +382,7 @@
             // 
             colYil.DataPropertyName = "Yil";
             colYil.FillWeight = 42F;
+            colYil.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
             colYil.HeaderText = "Yıl";
             colYil.Name = "colYil";
             colYil.ReadOnly = true;

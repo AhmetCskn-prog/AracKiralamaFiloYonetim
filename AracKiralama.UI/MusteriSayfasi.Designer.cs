@@ -297,6 +297,7 @@
             // 
             colEhliyet.DataPropertyName = "EhliyetYili";
             colEhliyet.FillWeight = 55F;
+            colEhliyet.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
             colEhliyet.HeaderText = "Ehliyet (Yıl)";
             colEhliyet.Name = "colEhliyet";
             colEhliyet.ReadOnly = true;
@@ -307,6 +308,7 @@
             // 
             colTamamlanan.DataPropertyName = "TamamlananKiralama";
             colTamamlanan.FillWeight = 60F;
+            colTamamlanan.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
             colTamamlanan.HeaderText = "Tamamlanan";
             colTamamlanan.Name = "colTamamlanan";
             colTamamlanan.ReadOnly = true;
@@ -317,6 +319,7 @@
             // 
             colIndirim.DataPropertyName = "IndirimAciklamasi";
             colIndirim.FillWeight = 150F;
+            colIndirim.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
             colIndirim.HeaderText = "İndirim Durumu";
             colIndirim.Name = "colIndirim";
             colIndirim.ReadOnly = true;

@@ -10,6 +10,16 @@ namespace AracKiralama.UI
         public AnaForm(KiralamaSistemi sistem)
         {
             InitializeComponent();
+            // Pencere sayfalardan küçük olursa içerik kesilmesin, kaydırma çubuğu çıksın.
+            // Boyut ekran ölçeğine (DPI) göre büyütülmüş hâliyle alındığı için her ekranda doğru çalışır.
+            pnlIcerik.AutoScrollMinSize = pnlIcerik.Size;
+            pnlIcerik.AutoScroll = true;
+            // Pencere sayfaların sığdığı boyuttan küçültülemesin ama ekrandan da büyük olmasın.
+            // Ekran ölçeği büyükse pencere ekrana sığmayabilir, o zaman tam ekran açılır.
+            Rectangle ekran = Screen.PrimaryScreen.WorkingArea;
+            MinimumSize = new Size(Math.Min(Width, ekran.Width), Math.Min(Height, ekran.Height));
+            if (Width > ekran.Width || Height > ekran.Height)
+                WindowState = FormWindowState.Maximized;
             lblLogo.Text = sistem.FirmaAdi;
             lblTarih.Text = DateTime.Today.ToString("dd MMMM yyyy");
 

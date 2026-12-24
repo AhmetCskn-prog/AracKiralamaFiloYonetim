@@ -182,6 +182,7 @@
             // 
             colNo.DataPropertyName = "KiralamaNo";
             colNo.FillWeight = 28F;
+            colNo.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
             colNo.HeaderText = "No";
             colNo.Name = "colNo";
             colNo.ReadOnly = true;
@@ -206,6 +207,7 @@
             // 
             colGun.DataPropertyName = "GunSayisi";
             colGun.FillWeight = 34F;
+            colGun.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
             colGun.HeaderText = "Gün";
             colGun.Name = "colGun";
             colGun.ReadOnly = true;
@@ -243,7 +245,7 @@
             // 
             grpDetay.Location = new Point(650, 126);
             grpDetay.Name = "grpDetay";
-            grpDetay.Size = new Size(316, 390);
+            grpDetay.Size = new Size(316, 412);
             grpDetay.TabIndex = 8;
             grpDetay.Text = "Ücret Detayı";
             grpDetay.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -253,16 +255,15 @@
             // 
             lblDetayBaslik.Location = new Point(14, 28);
             lblDetayBaslik.Name = "lblDetayBaslik";
-            lblDetayBaslik.Size = new Size(288, 22);
+            lblDetayBaslik.Size = new Size(288, 44);
             lblDetayBaslik.TabIndex = 9;
             lblDetayBaslik.Text = "-";
             lblDetayBaslik.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblDetayBaslik.ForeColor = Color.FromArgb(13, 148, 136);
-            lblDetayBaslik.AutoEllipsis = true;
             // 
             // lblDetayPaket
             // 
-            lblDetayPaket.Location = new Point(14, 52);
+            lblDetayPaket.Location = new Point(14, 74);
             lblDetayPaket.Name = "lblDetayPaket";
             lblDetayPaket.Size = new Size(288, 20);
             lblDetayPaket.TabIndex = 10;
@@ -273,7 +274,7 @@
             // 
             // lblKiraBaslik
             // 
-            lblKiraBaslik.Location = new Point(14, 86);
+            lblKiraBaslik.Location = new Point(14, 108);
             lblKiraBaslik.Name = "lblKiraBaslik";
             lblKiraBaslik.TabIndex = 11;
             lblKiraBaslik.Text = "Kira bedeli:";
@@ -281,7 +282,7 @@
             // 
             // lblKira
             // 
-            lblKira.Location = new Point(160, 86);
+            lblKira.Location = new Point(160, 108);
             lblKira.Name = "lblKira";
             lblKira.Size = new Size(142, 20);
             lblKira.TabIndex = 12;
@@ -290,7 +291,7 @@
             // 
             // lblKampanyaBaslik
             // 
-            lblKampanyaBaslik.Location = new Point(14, 113);
+            lblKampanyaBaslik.Location = new Point(14, 135);
             lblKampanyaBaslik.Name = "lblKampanyaBaslik";
             lblKampanyaBaslik.TabIndex = 13;
             lblKampanyaBaslik.Text = "Kampanya indirimi:";
@@ -298,7 +299,7 @@
             // 
             // lblKampanya
             // 
-            lblKampanya.Location = new Point(160, 113);
+            lblKampanya.Location = new Point(160, 135);
             lblKampanya.Name = "lblKampanya";
             lblKampanya.Size = new Size(142, 20);
             lblKampanya.TabIndex = 14;
@@ -307,7 +308,7 @@
             // 
             // lblMusteriIndirimiBaslik
             // 
-            lblMusteriIndirimiBaslik.Location = new Point(14, 140);
+            lblMusteriIndirimiBaslik.Location = new Point(14, 162);
             lblMusteriIndirimiBaslik.Name = "lblMusteriIndirimiBaslik";
             lblMusteriIndirimiBaslik.TabIndex = 15;
             lblMusteriIndirimiBaslik.Text = "Müşteri indirimi:";
@@ -315,7 +316,7 @@
             // 
             // lblMusteriIndirimi
             // 
-            lblMusteriIndirimi.Location = new Point(160, 140);
+            lblMusteriIndirimi.Location = new Point(160, 162);
             lblMusteriIndirimi.Name = "lblMusteriIndirimi";
             lblMusteriIndirimi.Size = new Size(142, 20);
             lblMusteriIndirimi.TabIndex = 16;
@@ -324,7 +325,7 @@
             // 
             // lblKmAsimBaslik
             // 
-            lblKmAsimBaslik.Location = new Point(14, 167);
+            lblKmAsimBaslik.Location = new Point(14, 189);
             lblKmAsimBaslik.Name = "lblKmAsimBaslik";
             lblKmAsimBaslik.TabIndex = 17;
             lblKmAsimBaslik.Text = "Km aşım bedeli:";
@@ -332,7 +333,7 @@
             // 
             // lblKmAsim
             // 
-            lblKmAsim.Location = new Point(160, 167);
+            lblKmAsim.Location = new Point(160, 189);
             lblKmAsim.Name = "lblKmAsim";
             lblKmAsim.Size = new Size(142, 20);
             lblKmAsim.TabIndex = 18;
@@ -341,7 +342,7 @@
             // 
             // lblKaskoBaslik
             // 
-            lblKaskoBaslik.Location = new Point(14, 194);
+            lblKaskoBaslik.Location = new Point(14, 216);
             lblKaskoBaslik.Name = "lblKaskoBaslik";
             lblKaskoBaslik.TabIndex = 19;
             lblKaskoBaslik.Text = "Kasko bedeli:";
@@ -349,7 +350,7 @@
             // 
             // lblKasko
             // 
-            lblKasko.Location = new Point(160, 194);
+            lblKasko.Location = new Point(160, 216);
             lblKasko.Name = "lblKasko";
             lblKasko.Size = new Size(142, 20);
             lblKasko.TabIndex = 20;
@@ -358,7 +359,7 @@
             // 
             // lblGecikmeBaslik
             // 
-            lblGecikmeBaslik.Location = new Point(14, 221);
+            lblGecikmeBaslik.Location = new Point(14, 243);
             lblGecikmeBaslik.Name = "lblGecikmeBaslik";
             lblGecikmeBaslik.TabIndex = 21;
             lblGecikmeBaslik.Text = "Gecikme bedeli:";
@@ -366,7 +367,7 @@
             // 
             // lblGecikme
             // 
-            lblGecikme.Location = new Point(160, 221);
+            lblGecikme.Location = new Point(160, 243);
             lblGecikme.Name = "lblGecikme";
             lblGecikme.Size = new Size(142, 20);
             lblGecikme.TabIndex = 22;
@@ -375,7 +376,7 @@
             // 
             // lblHasarBaslik
             // 
-            lblHasarBaslik.Location = new Point(14, 248);
+            lblHasarBaslik.Location = new Point(14, 270);
             lblHasarBaslik.Name = "lblHasarBaslik";
             lblHasarBaslik.TabIndex = 23;
             lblHasarBaslik.Text = "Hasar payı:";
@@ -383,7 +384,7 @@
             // 
             // lblHasar
             // 
-            lblHasar.Location = new Point(160, 248);
+            lblHasar.Location = new Point(160, 270);
             lblHasar.Name = "lblHasar";
             lblHasar.Size = new Size(142, 20);
             lblHasar.TabIndex = 24;
@@ -392,7 +393,7 @@
             // 
             // lblKdvBaslik
             // 
-            lblKdvBaslik.Location = new Point(14, 275);
+            lblKdvBaslik.Location = new Point(14, 297);
             lblKdvBaslik.Name = "lblKdvBaslik";
             lblKdvBaslik.TabIndex = 25;
             lblKdvBaslik.Text = "KDV (%20):";
@@ -400,7 +401,7 @@
             // 
             // lblKdv
             // 
-            lblKdv.Location = new Point(160, 275);
+            lblKdv.Location = new Point(160, 297);
             lblKdv.Name = "lblKdv";
             lblKdv.Size = new Size(142, 20);
             lblKdv.TabIndex = 26;
@@ -409,7 +410,7 @@
             // 
             // lblToplamBaslik
             // 
-            lblToplamBaslik.Location = new Point(14, 318);
+            lblToplamBaslik.Location = new Point(14, 340);
             lblToplamBaslik.Name = "lblToplamBaslik";
             lblToplamBaslik.TabIndex = 27;
             lblToplamBaslik.Text = "TOPLAM";
@@ -418,7 +419,7 @@
             // 
             // lblToplam
             // 
-            lblToplam.Location = new Point(120, 314);
+            lblToplam.Location = new Point(120, 336);
             lblToplam.Name = "lblToplam";
             lblToplam.Size = new Size(182, 28);
             lblToplam.TabIndex = 28;
@@ -429,7 +430,7 @@
             // 
             // lblDetayDurum
             // 
-            lblDetayDurum.Location = new Point(14, 354);
+            lblDetayDurum.Location = new Point(14, 376);
             lblDetayDurum.Name = "lblDetayDurum";
             lblDetayDurum.Size = new Size(288, 20);
             lblDetayDurum.TabIndex = 29;
