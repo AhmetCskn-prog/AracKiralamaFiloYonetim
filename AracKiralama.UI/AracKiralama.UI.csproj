@@ -2,11 +2,11 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
-    <!-- .NET 8 kurulu degilse daha yeni surumle de calissin -->
+    <!-- .NET 10 kurulu degilse daha yeni surumle de calissin -->
     <RollForward>Major</RollForward>
   </PropertyGroup>
 

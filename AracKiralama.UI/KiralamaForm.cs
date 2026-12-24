@@ -20,6 +20,7 @@ namespace AracKiralama.UI
             // Müşteri veya müsait araç yoksa kiralama başlatılamaz.
             btnKirala.Enabled = cmbMusteri.Items.Count > 0 && cmbArac.Items.Count > 0;
             TeklifGoster();
+            Load += (s, e) => TutarlariHizala();
         }
 
         private void SecimDegisti(object sender, EventArgs e)
@@ -49,6 +50,25 @@ namespace AracKiralama.UI
             lblKasko.Text = fiyat.KaskoBedeli.ToString("C2");
             lblKdv.Text = fiyat.Kdv.ToString("C2");
             lblToplam.Text = fiyat.GenelToplam.ToString("C2");
+            TutarlariHizala();
+        }
+
+        // Farklı ekran ölçeklerinde (DPI) tutarlar kutunun dışına taşmasın diye
+        // sağdaki tutar etiketleri kutunun o anki genişliğine göre yerleştirilir.
+        private void TutarlariHizala()
+        {
+            int bosluk = lblKiraBaslik.Left;
+            int orta = grpFiyat.ClientSize.Width / 2;
+            int sagKenar = grpFiyat.ClientSize.Width - bosluk;
+
+            Label[] tutarlar = { lblKira, lblKampanyaTutar, lblMusteriIndirimi, lblKmAsim, lblKasko, lblKdv };
+            foreach (Label etiket in tutarlar)
+            {
+                etiket.Left = orta;
+                etiket.Width = sagKenar - orta;
+            }
+            lblToplam.Left = lblToplamBaslik.Right;
+            lblToplam.Width = sagKenar - lblToplam.Left;
         }
 
         private void btnKirala_Click(object sender, EventArgs e)
