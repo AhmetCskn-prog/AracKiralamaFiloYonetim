@@ -1,6 +1,6 @@
 # CY Oto Kiralama - Araç Kiralama ve Filo Yönetim Sistemi
 
-BIL2109 Nesneye Yönelik Programlama dersi dönem projesi. C# ve Windows Forms (.NET 8) ile yazılmıştır.
+BIL2109 Nesneye Yönelik Programlama dersi dönem projesi. C# ve Windows Forms (.NET 10) ile yazılmıştır.
 
 ![Filo ekranı](ekran_goruntuleri/ana_ekran.png)
 
@@ -30,7 +30,7 @@ Sınıf diyagramı ve açıklamalar `PROJE_RAPORU.pdf` dosyasındadır.
 
 ## Çalıştırma
 
-Visual Studio ile `AracKiralamaFiloYonetim.sln` dosyasını açıp F5'e basın. .NET 8 SDK gerekir.
+Visual Studio ile `AracKiralamaFiloYonetim.sln` dosyasını açıp F5'e basın. .NET 10 SDK gerekir.
 
 Komut satırından:
 
