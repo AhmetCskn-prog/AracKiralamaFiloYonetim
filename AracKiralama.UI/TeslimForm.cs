@@ -17,6 +17,8 @@ namespace AracKiralama.UI
             lblArac.Text = kiralama.AracBilgisi;
             lblCikisKm.Text = "Çıkış kilometresi: " + kiralama.Arac.Kilometre.ToString("N0");
             lblKasko.Text = kiralama.KaskoAdi + ": " + kiralama.Kasko.HasarKurali;
+            // Kilometre her teslimde arttığı için üst sınır aracın o anki kilometresine göre verilir.
+            nudDonusKm.Maximum = kiralama.Arac.Kilometre + 1000000;
             nudDonusKm.Value = kiralama.Arac.Kilometre;
         }
 
